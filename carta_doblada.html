@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta</title>
+
+<style>
+body{
+  margin:0;
+  background:#fdeff4;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* SOBRE */
+.sobre{
+  width:320px;
+  height:220px;
+  background:#ffcad4;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.sobre span{
+  font-size:1.3rem;
+  color:#fff;
+}
+
+/* CARTA */
+.carta{
+  display:none;
+  background:#fff;
+  width:90%;
+  max-width:420px;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+  text-align:center;
+}
+
+/* IMÁGENES */
+.pastel{
+  width:80%;
+  max-width:260px;
+}
+
+.vela{
+  width:60px;
+  cursor:pointer;
+  margin-top:-80px;
+}
+
+.happy{
+  width:100%;
+  max-width:360px;
+  margin-bottom:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .vela{width:50px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+  <span>👉 Toca aquí</span>
+</div>
+
+<div class="carta" id="carta">
+  <img src="happy.png" class="happy" alt="Happy Birthday">
+
+  <div style="position:relative;">
+    <img src="pastel.png" class="pastel" alt="Pastel">
+    <img src="vela.png" class="vela" id="vela" onclick="apagarVela(event)">
+  </div>
+
+  <p style="color:#888;font-size:.9rem;">🕯 Toca la vela</p>
+</div>
+
+<script>
+function abrirCarta(){
+  document.querySelector(".sobre").style.display="none";
+  document.getElementById("carta").style.display="block";
+}
+
+function apagarVela(e){
+  e.stopPropagation();
+  document.getElementById("vela").style.opacity="0";
+}
+</script>
+
+</body>
+</html>
